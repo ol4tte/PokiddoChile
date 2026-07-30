@@ -22,24 +22,6 @@ if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
-const HASH_CHILE = bcrypt.hashSync("PokiChile.1", 8);
-const HASH_BUIN = bcrypt.hashSync("PokiBuin.1", 8);
-
-const INITIAL_DATA = {
-  branches: [
-    { id: "buin", name: "Pokiddo Play Park Buin", city: "Buin, Región Metropolitana", address: "Cam. Buin Maipo 2798, Maipo, Buin, Región Metropolitana" },
-    { id: "valdivia", name: "Pokiddo Play Park Valdivia", city: "Valdivia, Región de Los Ríos", address: "Matta 140, Valdivia" },
-    { id: "concepcion", name: "Pokiddo Play Park Concepción", city: "Concepción, Región del Biobío", address: "Av. Gral. Oscar Bonilla 1910, 4030555 Concepción, Bío Bío" }
-  ],
-  superuserCredentials: [
-    { email: "ol4tte@gmail.com", hash: HASH_CHILE, branchId: "buin", role: "Gerente Editora" },
-    { email: "ol4tte@gmail.com", hash: HASH_BUIN, branchId: "buin", role: "Gerente Editora" }
-  ],
-  users: [
-    { id: "usr_super_main", name: "Ol4tte (Super Admin)", email: "ol4tte@gmail.com", role: "Gerente Editora", branchId: "all", status: "approved" }
-  ],
-  userRequests: [],
-  emailOutbox: [],
 const DEFAULT_PRODUCTS = [
   // ATRACCIONES
   { id: "prod_b1", name: "Trampolines Gigantes", price: 9990, category: "Atracciones", subCategory: "Atracciones", image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80", description: "Gran parque de camas elásticas de alto rebote para toda la familia." },
@@ -68,6 +50,27 @@ const DEFAULT_PRODUCTS = [
   { id: "snk_4", name: "Suflés Cheetos Queso 120g", price: 1600, category: "Cafetería", subCategory: "Snacks & Golosinas", image: "https://images.unsplash.com/photo-1621447504864-d8686e12698c?auto=format&fit=crop&w=800&q=80", description: "Crujientes suflés horneados bañados en queso." },
   { id: "snk_5", name: "Ramitas Evercrisp Queso / Sal", price: 1500, category: "Cafetería", subCategory: "Snacks & Golosinas", image: "https://images.unsplash.com/photo-1613919113640-25732ec5e61f?auto=format&fit=crop&w=800&q=80", description: "Clásicas ramitas Evercrisp saladas o queso." }
 ];
+
+const DEFAULT_WORKERS_BY_BRANCH = {
+  buin: [
+    { id: "wrk_b1", name: "Jian Hong", position: "Administración", email: "jian.hong@pokiddo.cl", phone: "+56 9 1111 2222", photo: null },
+    { id: "wrk_b2", name: "Hailei", position: "Recursos Humanos", email: "hailei@pokiddo.cl", phone: "+56 9 2222 3333", photo: null },
+    { id: "wrk_b3", name: "Miguel Espinoza", position: "Supervisor de Turno", email: "miguel.espinoza@pokiddo.cl", phone: "+56 9 3333 4444", photo: null }
+  ],
+  valdivia: [
+    { id: "wrk_v1", name: "Camila Valenzuela", position: "Administración", email: "camila.valdivia@pokiddo.cl", phone: "+56 9 2186 6666", photo: null },
+    { id: "wrk_v2", name: "Matías Rojas", position: "Recursos Humanos", email: "matias.valdivia@pokiddo.cl", phone: "+56 9 2186 6666", photo: null },
+    { id: "wrk_v3", name: "Diego Morales", position: "Supervisor de Turno", email: "diego.valdivia@pokiddo.cl", phone: "+56 9 2186 6666", photo: null }
+  ],
+  concepcion: [
+    { id: "wrk_c1", name: "Fernando Soto", position: "Administración", email: "fernando.concepcion@pokiddo.cl", phone: "+56 9 5739 9999", photo: null },
+    { id: "wrk_c2", name: "Valentina Paz", position: "Recursos Humanos", email: "valentina.concepcion@pokiddo.cl", phone: "+56 9 5739 9999", photo: null },
+    { id: "wrk_c3", name: "Gonzalo Bravo", position: "Supervisor de Turno", email: "gonzalo.concepcion@pokiddo.cl", phone: "+56 9 5739 9999", photo: null }
+  ]
+};
+
+const HASH_CHILE = bcrypt.hashSync("PokiChile.1", 8);
+const HASH_BUIN = bcrypt.hashSync("PokiBuin.1", 8);
 
 const INITIAL_DATA = {
   branches: [
@@ -212,7 +215,12 @@ app.post('/api/auth/register-request', (req, res) => {
 // PRODUCTS CRUD
 app.get('/api/branches/:branchId/products', (req, res) => {
   const db = readDb();
-  res.json(db.branchData[req.params.branchId]?.products || []);
+  const prods = db.branchData[req.params.branchId]?.products;
+  if (!prods || prods.length === 0) {
+    res.json(DEFAULT_PRODUCTS);
+  } else {
+    res.json(prods);
+  }
 });
 
 app.post('/api/branches/:branchId/products', (req, res) => {
@@ -251,8 +259,14 @@ app.delete('/api/branches/:branchId/products/:id', (req, res) => {
 
 // WORKERS CRUD
 app.get('/api/branches/:branchId/workers', (req, res) => {
+  const { branchId } = req.params;
   const db = readDb();
-  res.json(db.branchData[req.params.branchId]?.workers || []);
+  const wrks = db.branchData[branchId]?.workers;
+  if (!wrks || wrks.length === 0) {
+    res.json(DEFAULT_WORKERS_BY_BRANCH[branchId] || DEFAULT_WORKERS_BY_BRANCH.buin);
+  } else {
+    res.json(wrks);
+  }
 });
 
 app.post('/api/branches/:branchId/workers', (req, res) => {
