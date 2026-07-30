@@ -53,19 +53,19 @@ const DEFAULT_PRODUCTS = [
 
 const DEFAULT_WORKERS_BY_BRANCH = {
   buin: [
-    { id: "wrk_b1", name: "Jian Hong", position: "Administración", email: "jian.hong@pokiddo.cl", phone: "+56 9 1111 2222", photo: null },
-    { id: "wrk_b2", name: "Hailei", position: "Recursos Humanos", email: "hailei@pokiddo.cl", phone: "+56 9 2222 3333", photo: null },
-    { id: "wrk_b3", name: "Miguel Espinoza", position: "Supervisor de Turno", email: "miguel.espinoza@pokiddo.cl", phone: "+56 9 3333 4444", photo: null }
+    { id: "wrk_b1", name: "Jian Hong", position: "Administración", email: "jian.hong@pokiddo.cl", phone: "+56 9 1111 2222", photo: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80" },
+    { id: "wrk_b2", name: "Hailei", position: "Recursos Humanos", email: "hailei@pokiddo.cl", phone: "+56 9 2222 3333", photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" },
+    { id: "wrk_b3", name: "Miguel Espinoza", position: "Supervisor de Turno", email: "miguel.espinoza@pokiddo.cl", phone: "+56 9 3333 4444", photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80" }
   ],
   valdivia: [
-    { id: "wrk_v1", name: "Camila Valenzuela", position: "Administración", email: "camila.valdivia@pokiddo.cl", phone: "+56 9 2186 6666", photo: null },
-    { id: "wrk_v2", name: "Matías Rojas", position: "Recursos Humanos", email: "matias.valdivia@pokiddo.cl", phone: "+56 9 2186 6666", photo: null },
-    { id: "wrk_v3", name: "Diego Morales", position: "Supervisor de Turno", email: "diego.valdivia@pokiddo.cl", phone: "+56 9 2186 6666", photo: null }
+    { id: "wrk_v1", name: "Camila Valenzuela", position: "Administración", email: "camila.valdivia@pokiddo.cl", phone: "+56 9 2186 6666", photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" },
+    { id: "wrk_v2", name: "Matías Rojas", position: "Recursos Humanos", email: "matias.valdivia@pokiddo.cl", phone: "+56 9 2186 6666", photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" },
+    { id: "wrk_v3", name: "Diego Morales", position: "Supervisor de Turno", email: "diego.valdivia@pokiddo.cl", phone: "+56 9 2186 6666", photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" }
   ],
   concepcion: [
-    { id: "wrk_c1", name: "Fernando Soto", position: "Administración", email: "fernando.concepcion@pokiddo.cl", phone: "+56 9 5739 9999", photo: null },
-    { id: "wrk_c2", name: "Valentina Paz", position: "Recursos Humanos", email: "valentina.concepcion@pokiddo.cl", phone: "+56 9 5739 9999", photo: null },
-    { id: "wrk_c3", name: "Gonzalo Bravo", position: "Supervisor de Turno", email: "gonzalo.concepcion@pokiddo.cl", phone: "+56 9 5739 9999", photo: null }
+    { id: "wrk_c1", name: "Fernando Soto", position: "Administración", email: "fernando.concepcion@pokiddo.cl", phone: "+56 9 5739 9999", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+    { id: "wrk_c2", name: "Valentina Paz", position: "Recursos Humanos", email: "valentina.concepcion@pokiddo.cl", phone: "+56 9 5739 9999", photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" },
+    { id: "wrk_c3", name: "Gonzalo Bravo", position: "Supervisor de Turno", email: "gonzalo.concepcion@pokiddo.cl", phone: "+56 9 5739 9999", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" }
   ]
 };
 
